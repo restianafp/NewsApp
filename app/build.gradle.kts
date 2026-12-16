@@ -33,10 +33,16 @@ android {
     }
     buildFeatures {
         compose = true
+        viewBinding = true
     }
 }
 
 dependencies {
+    implementation(project(":core:data"))
+    implementation(project(":feature:source"))
+    implementation(project(":feature:article"))
+    implementation(project(":feature:detail"))
+
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.compose.material3)
