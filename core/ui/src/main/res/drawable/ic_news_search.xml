@@ -1,0 +1,6 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="@dimen/news_icon_size" android:height="@dimen/news_icon_size"
+    android:viewportWidth="24" android:viewportHeight="24">
+    <path android:fillColor="@color/news_secondary"
+        android:pathData="M10,2a8,8 0,1 0,4.9 14.3L21,22.4 22.4,21 16.3,14.9A8,8 0,0 0,10 2zM10,4a6,6 0,1 1,0 12a6,6 0,0 1,0 -12z" />
+</vector>

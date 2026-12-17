@@ -1,0 +1,21 @@
+<resources>
+    <string name="dashboard_title">Explore News</string>
+    <string name="dashboard_search">Search categories...</string>
+    <string name="dashboard_empty">No matching categories</string>
+    <string name="category_technology">Technology</string>
+    <string name="category_business">Business</string>
+    <string name="category_sports">Sports</string>
+    <string name="category_science">Science</string>
+    <string name="category_health">Health</string>
+    <string name="category_entertainment">Entertainment</string>
+    <string name="category_general">General</string>
+    <string name="sources_loading">Loading source counts…</string>
+    <string name="sources_retry">Retry</string>
+    <string name="sources_key_missing">Source counts need a NewsAPI key.</string>
+    <string name="sources_authentication">NewsAPI rejected the key or this request.</string>
+    <string name="sources_rate_limit">NewsAPI rate limit reached. Try again later.</string>
+    <string name="sources_server_error">NewsAPI is temporarily unavailable.</string>
+    <string name="sources_timeout">The source count request timed out.</string>
+    <string name="sources_offline">Failed to connect to NewsAPI. Check your connection.</string>
+    <string name="sources_unavailable">Source counts are unavailable.</string>
+</resources>

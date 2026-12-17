@@ -1,0 +1,13 @@
+<resources>
+    <color name="news_background">#FFFDFC</color>
+    <color name="news_surface">#ECF1F4</color>
+    <color name="news_text">#172230</color>
+    <color name="news_secondary">#465767</color>
+    <color name="news_accent">#15547A</color>
+    <color name="news_card_fallback">#244C64</color>
+    <color name="news_card_text">#FFFFFF</color>
+    <color name="news_card_badge">#EDF4FA</color>
+    <color name="news_card_badge_text">#1B2B3D</color>
+    <color name="news_card_shadow">#E600101D</color>
+    <color name="news_card_shadow_clear">#0000101D</color>
+</resources>

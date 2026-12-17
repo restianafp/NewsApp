@@ -1,0 +1,7 @@
+<resources>
+    <color name="news_background">#121A24</color>
+    <color name="news_surface">#243344</color>
+    <color name="news_text">#F2F6FA</color>
+    <color name="news_secondary">#BDCDDA</color>
+    <color name="news_accent">#9AD7FF</color>
+</resources>
