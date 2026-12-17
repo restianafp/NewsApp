@@ -14,3 +14,10 @@ kotlin {
         jvmTarget.set(JvmTarget.JVM_11)
     }
 }
+
+dependencies {
+    api(libs.retrofit)
+    implementation(libs.retrofitConverterGson)
+    implementation(libs.okhttp)
+    implementation(libs.gson)
+}
