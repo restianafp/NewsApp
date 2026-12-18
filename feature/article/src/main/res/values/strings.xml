@@ -5,4 +5,9 @@
     <string name="articles_retry">Retry</string>
     <string name="articles_empty">No articles available</string>
     <string name="articles_load_more">Load more articles</string>
+    <string name="article_detail_title">Article</string>
+    <string name="article_detail_loading">Loading article…</string>
+    <string name="article_detail_load_error">Couldn’t load this article</string>
+    <string name="article_detail_invalid_url">This article link is invalid</string>
+    <string name="article_detail_back">Back</string>
 </resources>

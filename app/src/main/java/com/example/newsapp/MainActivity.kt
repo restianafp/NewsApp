@@ -11,6 +11,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.example.newsapp.core.ui.NewsTheme
+import com.example.newsapp.feature.article.ArticleDetailScreen
 import com.example.newsapp.feature.article.ArticlesRoute
 import com.example.newsapp.feature.dashboard.DashboardRoute
 import com.example.newsapp.feature.source.SourcesRoute
@@ -64,6 +65,23 @@ class MainActivity : ComponentActivity() {
                             sourceId = sourceId,
                             sourceName = sourceName.ifBlank { sourceId },
                             onBackClick = { navController.popBackStack() },
+                            onArticleSelected = { article ->
+                                navController.navigate("$ARTICLE_DETAIL?$ARTICLE_URL=${Uri.encode(article.url)}")
+                            },
+                        )
+                    }
+                    composable(
+                        route = "$ARTICLE_DETAIL?$ARTICLE_URL={$ARTICLE_URL}",
+                        arguments = listOf(
+                            navArgument(ARTICLE_URL) {
+                                type = NavType.StringType
+                                defaultValue = ""
+                            },
+                        ),
+                    ) { entry ->
+                        ArticleDetailScreen(
+                            url = entry.arguments?.getString(ARTICLE_URL).orEmpty(),
+                            onBackClick = { navController.popBackStack() },
                         )
                     }
                 }
@@ -78,5 +96,7 @@ class MainActivity : ComponentActivity() {
         const val ARTICLES = "articles"
         const val SOURCE_ID = "sourceId"
         const val SOURCE_NAME = "sourceName"
+        const val ARTICLE_DETAIL = "article_detail"
+        const val ARTICLE_URL = "articleUrl"
     }
 }

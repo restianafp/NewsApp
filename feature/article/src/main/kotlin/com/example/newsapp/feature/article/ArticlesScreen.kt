@@ -42,6 +42,7 @@ fun ArticlesRoute(
     sourceId: String,
     sourceName: String,
     onBackClick: () -> Unit,
+    onArticleSelected: (ArticleUiModel) -> Unit,
     viewModel: ArticlesViewModel = hiltViewModel(),
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
@@ -57,7 +58,7 @@ fun ArticlesRoute(
         state = state,
         onQueryChanged = { query = it },
         onBackClick = onBackClick,
-        onArticleSelected = {},
+        onArticleSelected = onArticleSelected,
         onLoadMore = viewModel::loadMore,
         onRetry = viewModel::retry,
     )
