@@ -38,13 +38,14 @@ import com.example.newsapp.core.ui.R as UiR
 @Composable
 fun DashboardRoute(
     onCategorySelected: (NewsCategory) -> Unit = {},
+    onSearchClick: () -> Unit = {},
     viewModel: DashboardViewModel = hiltViewModel(),
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
 
     DashboardScreen(
         state = state,
-        onQueryChanged = viewModel::onQueryChanged,
+        onSearchClick = onSearchClick,
         onRetry = viewModel::retry,
         onCategorySelected = onCategorySelected
     )
@@ -53,7 +54,7 @@ fun DashboardRoute(
 @Composable
 private fun DashboardScreen(
     state: DashboardUiState,
-    onQueryChanged: (String) -> Unit,
+    onSearchClick: () -> Unit,
     onRetry: () -> Unit,
     onCategorySelected: (NewsCategory) -> Unit,
 ) {
@@ -88,9 +89,10 @@ private fun DashboardScreen(
             )
 
             SearchInput(
-                state.searchQuery.orEmpty(),
-                onQueryChanged,
-                stringResource(R.string.dashboard_search)
+                query = "",
+                onQueryChanged = {},
+                placeholder = stringResource(R.string.dashboard_search),
+                onClick = onSearchClick,
             )
         }
 

@@ -59,6 +59,7 @@ dependencies {
     implementation(project(":core:network"))
     implementation(project(":core:ui"))
     implementation(project(":feature:dashboard"))
+    implementation(project(":feature:search"))
     implementation(project(":feature:source"))
     implementation(project(":feature:article"))
     implementation(project(":feature:detail"))

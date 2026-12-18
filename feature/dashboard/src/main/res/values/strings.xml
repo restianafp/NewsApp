@@ -1,6 +1,6 @@
 <resources>
     <string name="dashboard_title">Explore News</string>
-    <string name="dashboard_search">Search categories...</string>
+    <string name="dashboard_search">Search articles and sources</string>
     <string name="dashboard_empty">No matching categories</string>
     <string name="category_technology">Technology</string>
     <string name="category_business">Business</string>

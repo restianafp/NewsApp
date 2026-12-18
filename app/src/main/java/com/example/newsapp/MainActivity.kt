@@ -14,6 +14,7 @@ import com.example.newsapp.core.ui.NewsTheme
 import com.example.newsapp.feature.article.ArticleDetailScreen
 import com.example.newsapp.feature.article.ArticlesRoute
 import com.example.newsapp.feature.dashboard.DashboardRoute
+import com.example.newsapp.feature.search.presentation.SearchRoute
 import com.example.newsapp.feature.source.SourcesRoute
 import dagger.hilt.android.AndroidEntryPoint
 
@@ -26,12 +27,30 @@ class MainActivity : ComponentActivity() {
         setContent {
             NewsTheme {
                 val navController = rememberNavController()
+                fun openArticles(sourceId: String, sourceName: String) {
+                    val id = Uri.encode(sourceId)
+                    val name = Uri.encode(sourceName)
+                    navController.navigate("$ARTICLES/$id?$SOURCE_NAME=$name")
+                }
+
+                fun openArticle(url: String) {
+                    navController.navigate("$ARTICLE_DETAIL?$ARTICLE_URL=${Uri.encode(url)}")
+                }
+
                 NavHost(navController = navController, startDestination = DASHBOARD) {
                     composable(DASHBOARD) {
                         DashboardRoute(
+                            onSearchClick = { navController.navigate(SEARCH) },
                             onCategorySelected = { selection ->
                                 navController.navigate("$SOURCES/${selection.apiValue}")
                             },
+                        )
+                    }
+                    composable(SEARCH) {
+                        SearchRoute(
+                            onBackClick = { navController.popBackStack() },
+                            onSourceSelected = { source -> openArticles(source.id, source.name) },
+                            onArticleSelected = { article -> openArticle(article.url) },
                         )
                     }
                     composable(
@@ -42,9 +61,7 @@ class MainActivity : ComponentActivity() {
                         SourcesRoute(
                             category = category,
                             onSourceSelected = { source ->
-                                val id = Uri.encode(source.source)
-                                val name = Uri.encode(source.name)
-                                navController.navigate("$ARTICLES/$id?$SOURCE_NAME=$name")
+                                openArticles(source.source, source.name)
                             },
                             onBackClick = { navController.popBackStack() },
                         )
@@ -66,7 +83,7 @@ class MainActivity : ComponentActivity() {
                             sourceName = sourceName.ifBlank { sourceId },
                             onBackClick = { navController.popBackStack() },
                             onArticleSelected = { article ->
-                                navController.navigate("$ARTICLE_DETAIL?$ARTICLE_URL=${Uri.encode(article.url)}")
+                                openArticle(article.url)
                             },
                         )
                     }
@@ -91,6 +108,7 @@ class MainActivity : ComponentActivity() {
 
     private companion object {
         const val DASHBOARD = "dashboard"
+        const val SEARCH = "search"
         const val SOURCES = "sources"
         const val CATEGORY = "category"
         const val ARTICLES = "articles"

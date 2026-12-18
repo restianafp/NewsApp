@@ -24,4 +24,14 @@ class ArticlesRepositoryImpl @Inject constructor(
             is ApiResult.Error -> result
         }
     }
+
+    override suspend fun searchArticles(keyword: String, page: Int): ApiResult<ArticlePage> {
+        val result = BaseApiObserver.execute {
+            service.searchArticles(keyword = keyword, page = page, pageSize = ArticlesRepository.PAGE_SIZE)
+        }
+        return when (result) {
+            is ApiResult.Success -> ApiResult.Success(result.data.toDomain())
+            is ApiResult.Error -> result
+        }
+    }
 }
