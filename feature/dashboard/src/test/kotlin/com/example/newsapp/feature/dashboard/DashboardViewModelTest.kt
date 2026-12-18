@@ -3,7 +3,7 @@ package com.example.newsapp.feature.dashboard
 import androidx.lifecycle.viewModelScope
 import app.cash.turbine.test
 import com.example.newsapp.core.domain.GetCategorySourceCounts
-import com.example.newsapp.core.domain.NewsCategory
+import com.example.newsapp.core.domain.model.NewsCategory
 import com.example.newsapp.core.domain.SourceCounts
 import io.mockk.coEvery
 import io.mockk.coVerify

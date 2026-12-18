@@ -17,7 +17,9 @@ kotlin {
 
 dependencies {
     api(libs.retrofit)
+    implementation(project(":core:common"))
     implementation(libs.retrofitConverterGson)
     implementation(libs.okhttp)
     implementation(libs.gson)
+    implementation(libs.kotlinx.coroutines.core)
 }

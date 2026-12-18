@@ -1,19 +1,18 @@
 package com.example.newsapp.feature.dashboard
 
-import com.example.newsapp.core.domain.NewsCategory
-import com.example.newsapp.core.domain.SourceCounts
+import com.example.newsapp.core.common.ApiFailure
+import com.example.newsapp.core.domain.model.NewsCategory
 
 data class DashboardUiState(
-    val categories: List<CategoryUiModel>,
-    val countStatus: CountStatus,
+    val categories: List<CategoryUiModel> = emptyList(),
+    val status: DashboardStatus? = null,
+    val searchQuery: String? = null
 ) {
-    sealed interface CountStatus {
-        data object Loading : CountStatus
-        data object Loaded : CountStatus
-        data class Failed(val reason: SourceCounts.Failure) : CountStatus
+    sealed interface DashboardStatus {
+        data object Loading : DashboardStatus
+        data object Loaded : DashboardStatus
+        data class Failed(val reason: ApiFailure) : DashboardStatus
     }
 }
 
-data class CategoryUiModel(val category: NewsCategory, val sourceCount: Int?)
-
-data class CategorySelected(val category: NewsCategory)
+data class CategoryUiModel(val category: NewsCategory)

@@ -1,4 +1,4 @@
-package com.example.newsapp.core.ui
+package com.example.newsapp.feature.dashboard.presentation
 
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.Image
@@ -19,28 +19,22 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.res.pluralStringResource
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.sp
+import com.example.newsapp.core.ui.R
 
 @Composable
 fun CategoryCard(
     title: String,
     @DrawableRes artwork: Int?,
-    sourceCount: Int?,
     featured: Boolean,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val corner = RoundedCornerShape(dimensionResource(R.dimen.news_corner_radius))
-    val small = dimensionResource(R.dimen.news_space_small)
     val medium = dimensionResource(R.dimen.news_space_medium)
-    val count = sourceCount?.let { pluralStringResource(R.plurals.card_source_count, it, it) }
-    val countLabel = count ?: stringResource(R.string.card_count_unavailable)
     val height = dimensionResource(if (featured) R.dimen.card_featured_height else R.dimen.card_regular_height)
 
     Box(
@@ -70,16 +64,6 @@ fun CategoryCard(
             ),
         )
         Text(
-            text = count ?: stringResource(R.string.card_count_unknown),
-            modifier = Modifier.align(Alignment.TopEnd).padding(small)
-                .background(colorResource(R.color.news_card_badge), corner)
-                .padding(horizontal = small, vertical = dimensionResource(R.dimen.news_space_xsmall))
-                .clearAndSetSemantics { contentDescription = countLabel },
-            color = colorResource(R.color.news_card_badge_text),
-            fontSize = 11.sp,
-            fontWeight = FontWeight.Bold,
-        )
-        Text(
             text = title,
             modifier = Modifier.align(Alignment.BottomStart).padding(medium),
             color = colorResource(R.color.news_card_text),
@@ -87,4 +71,15 @@ fun CategoryCard(
             fontWeight = FontWeight.Bold,
         )
     }
+}
+
+@Preview
+@Composable
+private fun CategoryCardPreview(){
+    CategoryCard(
+        title = "Technology",
+        artwork = R.drawable.ic_news_clear,
+        featured = true,
+        onClick = {}
+    )
 }

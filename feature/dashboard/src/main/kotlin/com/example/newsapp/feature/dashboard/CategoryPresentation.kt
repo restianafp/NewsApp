@@ -1,6 +1,6 @@
 package com.example.newsapp.feature.dashboard
 
-import com.example.newsapp.core.domain.NewsCategory
+import com.example.newsapp.core.domain.model.NewsCategory
 
 internal data class CategoryPresentation(val title: Int, val artwork: Int)
 

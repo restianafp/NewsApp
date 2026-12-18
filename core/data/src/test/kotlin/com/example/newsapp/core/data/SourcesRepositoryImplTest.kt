@@ -1,6 +1,6 @@
 package com.example.newsapp.core.data
 
-import com.example.newsapp.core.domain.NewsCategory
+import com.example.newsapp.core.domain.model.NewsCategory
 import com.example.newsapp.core.domain.SourceCounts
 import com.example.newsapp.core.domain.SourceCounts.Failure
 import com.example.newsapp.core.network.MissingNewsApiKeyException
@@ -22,7 +22,7 @@ import org.junit.Test
 import retrofit2.Response
 
 @OptIn(ExperimentalCoroutinesApi::class)
-class NewsCategoryRepositoryTest {
+class SourcesRepositoryImplTest {
     private val service = mockk<NewsApiService>()
 
     @Test
@@ -98,5 +98,5 @@ class NewsCategoryRepositoryTest {
     }
 
     private fun kotlinx.coroutines.test.TestScope.repository() =
-        NewsCategoryRepository(service, StandardTestDispatcher(testScheduler))
+        SourcesRepositoryImpl(service, StandardTestDispatcher(testScheduler))
 }

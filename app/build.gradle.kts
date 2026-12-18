@@ -15,7 +15,9 @@ val newsApiKey = providers.fileContents(rootProject.layout.projectDirectory.file
 android {
     namespace = "com.example.newsapp"
     compileSdk {
-        version = release(37)
+        version = release(37) {
+            minorApiLevel = 1
+        }
     }
 
     defaultConfig {

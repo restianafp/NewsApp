@@ -2,8 +2,10 @@ package com.example.newsapp.di
 
 import com.example.newsapp.BuildConfig
 import com.example.newsapp.core.common.IoDispatcher
-import com.example.newsapp.core.data.NewsCategoryRepository
-import com.example.newsapp.core.domain.CategoryRepository
+import com.example.newsapp.core.data.ArticlesRepositoryImpl
+import com.example.newsapp.core.data.SourcesRepositoryImpl
+import com.example.newsapp.core.domain.repository.ArticlesRepository
+import com.example.newsapp.core.domain.repository.SourcesRepository
 import com.example.newsapp.core.network.NewsApiClient
 import com.example.newsapp.core.network.NewsApiService
 import dagger.Binds
@@ -20,7 +22,11 @@ import kotlinx.coroutines.Dispatchers
 abstract class CategoryRepositoryModule {
     @Binds
     @Singleton
-    abstract fun bindCategoryRepository(repository: NewsCategoryRepository): CategoryRepository
+    abstract fun bindCategoryRepository(repository: SourcesRepositoryImpl): SourcesRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindArticlesRepository(repository: ArticlesRepositoryImpl): ArticlesRepository
 }
 
 @Module
