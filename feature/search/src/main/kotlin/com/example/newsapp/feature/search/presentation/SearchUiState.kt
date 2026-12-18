@@ -2,7 +2,7 @@
 
 import com.example.newsapp.core.common.ApiFailure
 import com.example.newsapp.core.domain.model.NewsSource
-import com.example.newsapp.feature.article.ArticleUiModel
+import com.example.newsapp.feature.article.component.ArticleUiModel
 
 enum class SearchTab { All, Articles, Sources }
 

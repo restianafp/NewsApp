@@ -6,8 +6,6 @@
     <color name="news_accent">#15547A</color>
     <color name="news_card_fallback">#244C64</color>
     <color name="news_card_text">#FFFFFF</color>
-    <color name="news_card_badge">#EDF4FA</color>
-    <color name="news_card_badge_text">#1B2B3D</color>
     <color name="news_card_shadow">#E600101D</color>
     <color name="news_card_shadow_clear">#0000101D</color>
 </resources>

@@ -31,6 +31,6 @@ include(":core:data")
 include(":core:ui")
 include(":feature:source")
 include(":feature:article")
-include(":feature:detail")
+
 include(":feature:dashboard")
 include(":feature:search")

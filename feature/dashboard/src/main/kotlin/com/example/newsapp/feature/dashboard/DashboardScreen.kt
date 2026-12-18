@@ -29,7 +29,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.newsapp.core.common.toMessage
 import com.example.newsapp.core.domain.model.NewsCategory
-import com.example.newsapp.feature.dashboard.presentation.CategoryCard
+import com.example.newsapp.feature.dashboard.component.CategoryCard
 import com.example.newsapp.core.ui.ErrorView
 import com.example.newsapp.core.ui.LoadingView
 import com.example.newsapp.core.ui.SearchInput

@@ -6,6 +6,7 @@ import com.example.newsapp.core.common.ApiResult
 import com.example.newsapp.core.domain.model.ArticlePage
 import com.example.newsapp.core.domain.repository.ArticlesRepository
 import com.example.newsapp.core.domain.usecase.GetArticleList
+import com.example.newsapp.feature.article.component.ArticleUiModel
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import kotlinx.coroutines.Job
@@ -73,7 +74,14 @@ class ArticlesViewModel @Inject constructor(
                 val data = result.data
                 nextPage = page + 1
                 val articles = data.articles.map {
-                    ArticleUiModel(it.title, it.sourceName, it.author, it.publishedAt, it.url, it.imageUrl)
+                    ArticleUiModel(
+                        it.title,
+                        it.sourceName,
+                        it.author,
+                        it.publishedAt,
+                        it.url,
+                        it.imageUrl
+                    )
                 }
                 val resultsReached = (page - 1) * ArticlesRepository.PAGE_SIZE + data.rawArticleCount
                 state.copy(

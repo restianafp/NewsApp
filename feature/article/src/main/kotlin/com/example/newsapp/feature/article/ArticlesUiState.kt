@@ -1,6 +1,7 @@
 package com.example.newsapp.feature.article
 
 import com.example.newsapp.core.common.ApiFailure
+import com.example.newsapp.feature.article.component.ArticleUiModel
 
 data class ArticlesUiState(
     val articles: List<ArticleUiModel> = emptyList(),

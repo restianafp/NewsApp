@@ -1,7 +1,6 @@
 <resources>
     <string name="dashboard_title">Explore News</string>
     <string name="dashboard_search">Search articles and sources</string>
-    <string name="dashboard_empty">No matching categories</string>
     <string name="category_technology">Technology</string>
     <string name="category_business">Business</string>
     <string name="category_sports">Sports</string>
@@ -9,7 +8,6 @@
     <string name="category_health">Health</string>
     <string name="category_entertainment">Entertainment</string>
     <string name="category_general">General</string>
-    <string name="sources_loading">Loading source counts…</string>
     <string name="sources_retry">Reload</string>
     <string name="sources_unavailable">Data not found.</string>
 </resources>

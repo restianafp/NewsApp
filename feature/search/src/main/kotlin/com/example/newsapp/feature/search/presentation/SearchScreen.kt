@@ -24,7 +24,7 @@ import androidx.compose.ui.res.stringResource
 import com.example.newsapp.core.domain.model.NewsSource
 import com.example.newsapp.core.ui.NewsTopBar
 import com.example.newsapp.core.ui.SearchInput
-import com.example.newsapp.feature.article.ArticleUiModel
+import com.example.newsapp.feature.article.component.ArticleUiModel
 import com.example.newsapp.feature.search.R
 import com.example.newsapp.feature.search.presentation.component.SearchResults
 import com.example.newsapp.feature.search.presentation.component.SearchTabs

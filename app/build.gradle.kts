@@ -62,7 +62,7 @@ dependencies {
     implementation(project(":feature:search"))
     implementation(project(":feature:source"))
     implementation(project(":feature:article"))
-    implementation(project(":feature:detail"))
+
 
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.activity.compose)

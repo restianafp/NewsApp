@@ -1,4 +1,4 @@
-package com.example.newsapp.feature.dashboard.presentation
+package com.example.newsapp.feature.dashboard.component
 
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.Image

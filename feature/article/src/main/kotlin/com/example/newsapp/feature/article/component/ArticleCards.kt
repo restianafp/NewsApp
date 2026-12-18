@@ -1,4 +1,4 @@
-﻿package com.example.newsapp.feature.article
+﻿package com.example.newsapp.feature.article.component
 
 import android.graphics.BitmapFactory
 import androidx.compose.foundation.Image

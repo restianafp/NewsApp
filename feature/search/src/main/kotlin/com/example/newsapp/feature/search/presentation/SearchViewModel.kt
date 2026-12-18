@@ -8,7 +8,7 @@ import com.example.newsapp.core.domain.model.NewsSource
 import com.example.newsapp.core.domain.repository.ArticlesRepository
 import com.example.newsapp.core.domain.usecase.GetSourceList
 import com.example.newsapp.core.domain.usecase.SearchArticlesUseCase
-import com.example.newsapp.feature.article.ArticleUiModel
+import com.example.newsapp.feature.article.component.ArticleUiModel
 import com.example.newsapp.feature.search.presentation.SearchUiState.ResultStatus
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject

@@ -25,8 +25,8 @@ import com.example.newsapp.core.common.toMessage
 import com.example.newsapp.core.domain.model.NewsSource
 import com.example.newsapp.core.ui.ErrorView
 import com.example.newsapp.core.ui.LoadingView
-import com.example.newsapp.feature.article.ArticleCard
-import com.example.newsapp.feature.article.ArticleUiModel
+import com.example.newsapp.feature.article.component.ArticleCard
+import com.example.newsapp.feature.article.component.ArticleUiModel
 import com.example.newsapp.feature.search.R
 import com.example.newsapp.feature.search.presentation.SearchTab
 import com.example.newsapp.feature.search.presentation.SearchUiState

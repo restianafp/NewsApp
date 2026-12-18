@@ -14,7 +14,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -35,6 +34,9 @@ import com.example.newsapp.core.common.toMessage
 import com.example.newsapp.core.ui.ErrorView
 import com.example.newsapp.core.ui.LoadingView
 import com.example.newsapp.core.ui.NewsTopBar
+import com.example.newsapp.feature.article.component.ArticleCard
+import com.example.newsapp.feature.article.component.ArticleUiModel
+import com.example.newsapp.feature.article.component.FeaturedArticleCard
 import com.example.newsapp.core.ui.R as UiR
 
 @Composable
@@ -79,13 +81,6 @@ fun ArticlesScreen(
     val spacing = dimensionResource(UiR.dimen.news_space_medium)
     Column(modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing).imePadding()) {
         NewsTopBar(title = sourceName, onNavigationClick = onBackClick)
-        OutlinedTextField(
-            value = query,
-            onValueChange = onQueryChanged,
-            modifier = Modifier.fillMaxWidth().padding(horizontal = spacing),
-            label = { Text(stringResource(R.string.articles_search)) },
-            singleLine = true,
-        )
         ArticlesList(
             state = state,
             onLoadMore = onLoadMore,
