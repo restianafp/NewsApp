@@ -1,2 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources></resources>
+<resources>
+    <string name="back_button">Back</string>
+    <string name="retry_button">Retry</string>
+    <string name="reload_button">Reload</string>
+</resources>

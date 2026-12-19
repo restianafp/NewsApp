@@ -1,4 +1,4 @@
-﻿package com.example.newsapp.feature.search.presentation.component
+package com.example.newsapp.feature.search.presentation.component
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -17,7 +17,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.unit.dp
 import com.example.newsapp.feature.search.R
 import com.example.newsapp.feature.search.presentation.SearchTab
 import com.example.newsapp.core.ui.R as UiR
@@ -30,7 +29,11 @@ fun SearchTabs(
 ) {
     val colors = MaterialTheme.colorScheme
     val spacing = dimensionResource(UiR.dimen.news_space_medium)
-    Row(modifier.fillMaxWidth().padding(horizontal = spacing).selectableGroup()) {
+    Row(
+        modifier.fillMaxWidth()
+            .padding(horizontal = dimensionResource(UiR.dimen.news_space_large))
+            .selectableGroup(),
+    ) {
         SearchTab.entries.forEach { tab ->
             val selected = tab == selectedTab
             val label = when (tab) {
@@ -53,7 +56,7 @@ fun SearchTabs(
                     color = if (selected) colors.primary else colors.onSurfaceVariant,
                 )
                 Box(
-                    Modifier.fillMaxWidth().height(2.dp)
+                    Modifier.fillMaxWidth().height(dimensionResource(UiR.dimen.news_tab_indicator_height))
                         .background(if (selected) colors.primary else colors.outlineVariant),
                 )
             }

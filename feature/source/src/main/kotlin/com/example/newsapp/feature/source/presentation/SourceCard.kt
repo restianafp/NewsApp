@@ -19,17 +19,18 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.res.colorResource
+import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.newsapp.core.domain.model.NewsSource
 import com.example.newsapp.feature.source.R
 import com.example.newsapp.feature.source.SourceSelected
+import com.example.newsapp.core.ui.R as UiR
 
 @Composable
 fun SourceCard(
@@ -37,16 +38,17 @@ fun SourceCard(
     onClick: (SourceSelected) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val shape = RoundedCornerShape(12.dp)
+    val shape = RoundedCornerShape(dimensionResource(UiR.dimen.news_corner_radius))
+    val secondaryColor = colorResource(UiR.color.news_secondary)
 
     Column(
         modifier = modifier
             .fillMaxWidth()
             .clip(shape)
-            .background(Color.White)
-            .border(1.dp, Color(0xFFE2E8F0), shape)
+            .background(colorResource(UiR.color.news_background))
+            .border(dimensionResource(UiR.dimen.news_border_width), secondaryColor.copy(alpha = 0.35f), shape)
             .clickable { onClick(SourceSelected(source.id, source.name)) }
-            .padding(16.dp),
+            .padding(dimensionResource(UiR.dimen.news_space_large)),
     ) {
         Row(
             verticalAlignment = Alignment.CenterVertically
@@ -57,47 +59,48 @@ fun SourceCard(
                 style = TextStyle(
                     fontSize = 16.sp,
                     fontWeight = FontWeight.SemiBold,
-                    color = Color(0xFF0F172A)
+                    color = colorResource(UiR.color.news_text)
                 )
             )
 
             Image(
                 painter = painterResource(R.drawable.ic_arrow_right),
                 contentDescription = null,
-                modifier = Modifier.size(20.dp)
+                modifier = Modifier.size(dimensionResource(UiR.dimen.news_icon_size)),
+                colorFilter = ColorFilter.tint(secondaryColor)
             )
         }
 
-        Spacer(modifier = Modifier.height(6.dp))
+        Spacer(modifier = Modifier.height(dimensionResource(UiR.dimen.news_space_compact)))
 
         BasicText(
             text = source.url,
             style = TextStyle(
                 fontSize = 13.sp,
                 lineHeight = 19.sp,
-                color = Color(0xFF64748B)
+                color = secondaryColor
             ),
             maxLines = 2,
             overflow = TextOverflow.Ellipsis
         )
 
-        Spacer(modifier = Modifier.height(6.dp))
+        Spacer(modifier = Modifier.height(dimensionResource(UiR.dimen.news_space_compact)))
 
         BasicText(
             text = source.description,
             style = TextStyle(
                 fontSize = 13.sp,
                 lineHeight = 19.sp,
-                color = Color(0xFF64748B)
+                color = secondaryColor
             ),
             maxLines = 2,
             overflow = TextOverflow.Ellipsis
         )
 
-        Spacer(modifier = Modifier.height(12.dp))
+        Spacer(modifier = Modifier.height(dimensionResource(UiR.dimen.news_space_medium)))
 
         Row(
-            horizontalArrangement = Arrangement.spacedBy(16.dp),
+            horizontalArrangement = Arrangement.spacedBy(dimensionResource(UiR.dimen.news_space_large)),
             verticalAlignment = Alignment.CenterVertically
         ) {
             SourceInfo(
@@ -118,22 +121,23 @@ private fun SourceInfo(
     @DrawableRes icon: Int,
     text: String
 ) {
+    val secondaryColor = colorResource(UiR.color.news_secondary)
     Row(
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(4.dp)
+        horizontalArrangement = Arrangement.spacedBy(dimensionResource(UiR.dimen.news_space_xsmall))
     ) {
         Image(
             painter = painterResource(icon),
             contentDescription = null,
-            modifier = Modifier.size(14.dp),
-            colorFilter = ColorFilter.tint(Color(0xFF64748B))
+            modifier = Modifier.size(dimensionResource(UiR.dimen.news_icon_size_small)),
+            colorFilter = ColorFilter.tint(secondaryColor)
         )
 
         BasicText(
             text = text,
             style = TextStyle(
                 fontSize = 12.sp,
-                color = Color(0xFF64748B)
+                color = secondaryColor
             )
         )
     }

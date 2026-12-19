@@ -1,5 +1,6 @@
 package com.example.newsapp.feature.article
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -19,10 +20,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
-import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -48,7 +46,6 @@ fun ArticlesRoute(
     viewModel: ArticlesViewModel = hiltViewModel(),
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
-    var query by remember(sourceId) { mutableStateOf("") }
 
     LaunchedEffect(sourceId) {
         viewModel.loadArticles(sourceId)
@@ -56,9 +53,7 @@ fun ArticlesRoute(
 
     ArticlesScreen(
         sourceName = sourceName,
-        query = query,
         state = state,
-        onQueryChanged = { query = it },
         onBackClick = onBackClick,
         onArticleSelected = onArticleSelected,
         onLoadMore = viewModel::loadMore,
@@ -70,16 +65,18 @@ fun ArticlesRoute(
 fun ArticlesScreen(
     modifier: Modifier = Modifier,
     sourceName: String,
-    query: String,
     state: ArticlesUiState,
-    onQueryChanged: (String) -> Unit,
     onBackClick: () -> Unit,
     onArticleSelected: (ArticleUiModel) -> Unit,
     onLoadMore: () -> Unit,
     onRetry: () -> Unit,
 ) {
-    val spacing = dimensionResource(UiR.dimen.news_space_medium)
-    Column(modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing).imePadding()) {
+    Column(
+        modifier.fillMaxSize()
+            .background(MaterialTheme.colorScheme.background)
+            .windowInsetsPadding(WindowInsets.safeDrawing)
+            .imePadding(),
+    ) {
         NewsTopBar(title = sourceName, onNavigationClick = onBackClick)
         ArticlesList(
             state = state,
@@ -114,7 +111,7 @@ fun ArticlesList(
                 is ArticlesUiState.ResultStatus.Failed -> ErrorView(
                     title = status.reason.toMessage(),
                     image = UiR.drawable.ic_news_clear,
-                    buttonText = stringResource(R.string.articles_retry),
+                    buttonText = stringResource(UiR.string.retry_button),
                     onButtonClick = onRetry,
                 )
                 ArticlesUiState.ResultStatus.Loaded -> Text(
@@ -144,7 +141,7 @@ fun ArticlesList(
     LazyColumn(
         modifier = modifier.fillMaxWidth(),
         state = listState,
-        contentPadding = PaddingValues(spacing),
+        contentPadding = PaddingValues(horizontal = dimensionResource(UiR.dimen.news_space_large), vertical = spacing),
     ) {
         items(count = articles.size, key = { it }) { index ->
             val article = articles[index]
@@ -169,7 +166,7 @@ fun ArticlesList(
                 ErrorView(
                     title = state.appendFailure.toMessage(),
                     image = UiR.drawable.ic_news_clear,
-                    buttonText = stringResource(R.string.articles_retry),
+                    buttonText = stringResource(UiR.string.retry_button),
                     onButtonClick = onRetry,
                 )
             }

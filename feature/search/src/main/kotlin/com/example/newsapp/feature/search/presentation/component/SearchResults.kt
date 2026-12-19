@@ -1,4 +1,4 @@
-﻿package com.example.newsapp.feature.search.presentation.component
+package com.example.newsapp.feature.search.presentation.component
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
@@ -85,7 +85,7 @@ fun SearchResults(
     LazyColumn(
         modifier = modifier.fillMaxWidth(),
         state = listState,
-        contentPadding = PaddingValues(spacing),
+        contentPadding = PaddingValues(horizontal = dimensionResource(UiR.dimen.news_space_large), vertical = spacing),
         verticalArrangement = Arrangement.spacedBy(dimensionResource(UiR.dimen.news_space_small)),
     ) {
         if (showSources) {
@@ -99,6 +99,7 @@ fun SearchResults(
                         Text(
                             stringResource(R.string.search_matching_sources),
                             style = MaterialTheme.typography.titleMedium,
+                            color = MaterialTheme.colorScheme.onSurface
                         )
                         if (state.sources.size > sources.size) {
                             TextButton(onClick = onSeeAllSources) {
@@ -128,6 +129,7 @@ fun SearchResults(
                     Text(
                         stringResource(R.string.search_matching_articles),
                         style = MaterialTheme.typography.titleMedium,
+                        color = MaterialTheme.colorScheme.onSurface
                     )
                 }
             }
@@ -179,7 +181,7 @@ private fun SearchError(reason: ApiFailure, onRetry: () -> Unit) {
     ErrorView(
         title = reason.toMessage(),
         image = UiR.drawable.ic_news_clear,
-        buttonText = stringResource(R.string.search_retry),
+        buttonText = stringResource(UiR.string.retry_button),
         onButtonClick = onRetry,
     )
 }

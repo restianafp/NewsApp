@@ -1,6 +1,7 @@
-﻿package com.example.newsapp.feature.article
+package com.example.newsapp.feature.article
 
 import android.net.Uri
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.WindowInsets
@@ -8,6 +9,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -15,6 +18,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
 import com.example.newsapp.core.ui.ErrorView
 import com.example.newsapp.core.ui.LoadingView
@@ -31,7 +35,11 @@ fun ArticleDetailScreen(
     var isLoading by remember(url) { mutableStateOf(validUrl) }
     var hasFailed by remember(url) { mutableStateOf(false) }
 
-    Column(modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing)) {
+    Column(
+        modifier.fillMaxSize()
+            .background(MaterialTheme.colorScheme.background)
+            .windowInsetsPadding(WindowInsets.safeDrawing),
+    ) {
         NewsTopBar(
             title = stringResource(R.string.article_detail_title),
             onNavigationClick = onBackClick,
@@ -45,7 +53,7 @@ fun ArticleDetailScreen(
                     ),
                     image = UiR.drawable.ic_news_clear,
                     buttonText = stringResource(
-                        if (validUrl) R.string.articles_retry else R.string.article_detail_back
+                        if (validUrl) UiR.string.retry_button else UiR.string.back_button
                     ),
                     onButtonClick = {
                         if (validUrl) {
@@ -67,7 +75,13 @@ fun ArticleDetailScreen(
                     modifier = Modifier.fillMaxSize(),
                 )
                 if (isLoading) {
-                    LoadingView(title = stringResource(R.string.article_detail_loading))
+                    LoadingView(
+                        modifier = Modifier.background(
+                            color = MaterialTheme.colorScheme.background,
+                            shape = RoundedCornerShape(dimensionResource(UiR.dimen.news_corner_radius)),
+                        ),
+                        title = stringResource(R.string.article_detail_loading),
+                    )
                 }
             }
         }

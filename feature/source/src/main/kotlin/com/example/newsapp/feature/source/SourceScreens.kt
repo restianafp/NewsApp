@@ -1,9 +1,11 @@
 package com.example.newsapp.feature.source
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
@@ -13,9 +15,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.paging.compose.LazyPagingItems
@@ -69,22 +71,18 @@ private fun SourcesScreen(
 ) {
     val large = dimensionResource(UiR.dimen.news_space_large)
     val medium = dimensionResource(UiR.dimen.news_space_medium)
-    val small = dimensionResource(UiR.dimen.news_space_small)
-    Column(Modifier
-        .windowInsetsPadding(WindowInsets.safeDrawing)
-        .padding(
-        start = large,
-        top = large,
-        end = large,
-        bottom = medium
-        )
+    Column(
+        Modifier.fillMaxSize()
+            .background(colorResource(UiR.color.news_background))
+            .windowInsetsPadding(WindowInsets.safeDrawing)
+            .padding(start = large, top = large, end = large, bottom = medium),
     ) {
         NewsTopBar(
             title = category.replaceFirstChar { it.titlecase() },
             onNavigationClick = onBackClick,
         )
         SearchInput(query, onQueryChanged, stringResource(R.string.txt_search_news_source))
-        when(val status = state.resultStatus){
+        when (val status = state.resultStatus) {
             null, SourcesUiState.ResultStatus.Loading -> {
                 LoadingView()
             }
@@ -100,7 +98,7 @@ private fun SourcesScreen(
                 ErrorView(
                     title = status.reason.toMessage(),
                     image = R.drawable.baseline_close_24,
-                    buttonText = "Reload",
+                    buttonText = stringResource(UiR.string.reload_button),
                     onButtonClick = onRetry
                 )
             }
@@ -118,8 +116,8 @@ private fun SourceList(
 ) {
     LazyColumn(
         modifier = modifier.fillMaxWidth(),
-        contentPadding = PaddingValues(16.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp)
+        contentPadding = PaddingValues(dimensionResource(UiR.dimen.news_space_large)),
+        verticalArrangement = Arrangement.spacedBy(dimensionResource(UiR.dimen.news_space_medium))
     ) {
         items(
             count = pagedSources.itemCount,
@@ -134,8 +132,8 @@ private fun SourceList(
             item {
                 LoadingView(
                     modifier = Modifier.fillMaxWidth(),
-                    title = "Loading more sources...",
-                    subtitle = "Showing ${pagedSources.itemCount} of $totalSources sources"
+                    title = stringResource(R.string.sources_loading_more),
+                    subtitle = stringResource(R.string.sources_showing_count, pagedSources.itemCount, totalSources)
                 )
             }
         }

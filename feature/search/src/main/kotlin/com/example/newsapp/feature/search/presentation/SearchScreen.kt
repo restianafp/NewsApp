@@ -1,5 +1,6 @@
-﻿package com.example.newsapp.feature.search.presentation
+package com.example.newsapp.feature.search.presentation
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
@@ -8,6 +9,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -52,14 +54,19 @@ fun SearchScreen(
         }
     }
 
-    Column(modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing).imePadding()) {
+    Column(
+        modifier.fillMaxSize()
+            .background(MaterialTheme.colorScheme.background)
+            .windowInsetsPadding(WindowInsets.safeDrawing)
+            .imePadding(),
+    ) {
         NewsTopBar(title = stringResource(R.string.search_title), onNavigationClick = onBackClick)
         SearchInput(
             query = state.query,
             onQueryChanged = onQueryChanged,
-            placeholder = stringResource(R.string.search_placeholder),
+            placeholder = stringResource(UiR.string.search_articles_and_sources),
             modifier = Modifier
-                .padding(horizontal = dimensionResource(UiR.dimen.news_space_medium))
+                .padding(horizontal = dimensionResource(UiR.dimen.news_space_large))
                 .focusRequester(focusRequester),
         )
         SearchTabs(selectedTab = state.selectedTab, onTabSelected = onTabSelected)

@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -19,11 +20,13 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.sp
-import com.example.newsapp.core.ui.R
+import com.example.newsapp.core.ui.NewsTheme
+import com.example.newsapp.feature.dashboard.R
+import com.example.newsapp.core.ui.R as UiR
 
 @Composable
 fun CategoryCard(
@@ -33,16 +36,16 @@ fun CategoryCard(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val corner = RoundedCornerShape(dimensionResource(R.dimen.news_corner_radius))
-    val medium = dimensionResource(R.dimen.news_space_medium)
-    val height = dimensionResource(if (featured) R.dimen.card_featured_height else R.dimen.card_regular_height)
+    val corner = RoundedCornerShape(dimensionResource(UiR.dimen.news_corner_radius))
+    val medium = dimensionResource(UiR.dimen.news_space_medium)
+    val height = dimensionResource(if (featured) UiR.dimen.card_featured_height else UiR.dimen.card_regular_height)
 
     Box(
         modifier
             .fillMaxWidth()
             .heightIn(min = height)
             .clip(corner)
-            .background(colorResource(R.color.news_card_fallback))
+            .background(colorResource(UiR.color.news_card_fallback))
             .clickable(role = Role.Button, onClick = onClick),
     ) {
         if (artwork != null) {
@@ -57,8 +60,8 @@ fun CategoryCard(
             Modifier.matchParentSize().background(
                 Brush.verticalGradient(
                     listOf(
-                        colorResource(R.color.news_card_shadow_clear),
-                        colorResource(R.color.news_card_shadow),
+                        colorResource(UiR.color.news_card_shadow_clear),
+                        colorResource(UiR.color.news_card_shadow),
                     ),
                 ),
             ),
@@ -66,8 +69,8 @@ fun CategoryCard(
         Text(
             text = title,
             modifier = Modifier.align(Alignment.BottomStart).padding(medium),
-            color = colorResource(R.color.news_card_text),
-            fontSize = if (featured) 20.sp else 16.sp,
+            color = colorResource(UiR.color.news_card_text),
+            style = if (featured) MaterialTheme.typography.titleLarge else MaterialTheme.typography.titleMedium,
             fontWeight = FontWeight.Bold,
         )
     }
@@ -75,11 +78,13 @@ fun CategoryCard(
 
 @Preview
 @Composable
-private fun CategoryCardPreview(){
-    CategoryCard(
-        title = "Technology",
-        artwork = R.drawable.ic_news_clear,
-        featured = true,
-        onClick = {}
-    )
+private fun CategoryCardPreview() {
+    NewsTheme {
+        CategoryCard(
+            title = stringResource(R.string.category_technology),
+            artwork = UiR.drawable.ic_news_clear,
+            featured = true,
+            onClick = {},
+        )
+    }
 }

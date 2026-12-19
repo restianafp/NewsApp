@@ -1,4 +1,4 @@
-﻿package com.example.newsapp.feature.article.component
+package com.example.newsapp.feature.article.component
 
 import android.graphics.BitmapFactory
 import androidx.compose.foundation.Image
@@ -30,7 +30,6 @@ import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.dp
 import com.example.newsapp.core.ui.NewsTheme
 import com.example.newsapp.core.ui.R
 import java.io.IOException
@@ -63,6 +62,7 @@ fun FeaturedArticleCard(
         Text(
             text = article.title,
             style = MaterialTheme.typography.titleLarge,
+            color = MaterialTheme.colorScheme.onSurface,
             maxLines = 3,
             overflow = TextOverflow.Ellipsis,
         )
@@ -89,12 +89,13 @@ fun ArticleCard(
             Text(
                 text = article.title,
                 style = MaterialTheme.typography.titleMedium,
+                color = MaterialTheme.colorScheme.onSurface,
                 maxLines = 3,
                 overflow = TextOverflow.Ellipsis,
             )
             ArticlePublication(article)
         }
-        ArticleImage(article.urlToImage, Modifier.size(72.dp))
+        ArticleImage(article.urlToImage, Modifier.size(dimensionResource(R.dimen.news_thumbnail_size)))
     }
 }
 

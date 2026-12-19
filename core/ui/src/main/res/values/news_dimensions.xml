@@ -7,4 +7,13 @@
     <dimen name="news_corner_radius">12dp</dimen>
     <dimen name="card_regular_height">136dp</dimen>
     <dimen name="card_featured_height">168dp</dimen>
+    <dimen name="news_space_compact">6dp</dimen>
+    <dimen name="news_space_xlarge">24dp</dimen>
+    <dimen name="news_icon_size_small">14dp</dimen>
+    <dimen name="news_border_width">1dp</dimen>
+    <dimen name="news_tab_indicator_height">2dp</dimen>
+    <dimen name="news_top_bar_height">56dp</dimen>
+    <dimen name="news_top_bar_title_inset">48dp</dimen>
+    <dimen name="news_thumbnail_size">72dp</dimen>
+    <dimen name="news_status_icon_size">96dp</dimen>
 </resources>

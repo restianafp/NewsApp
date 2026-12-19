@@ -16,10 +16,11 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.dp
 
 @Composable
 fun ErrorView(
@@ -29,20 +30,22 @@ fun ErrorView(
     onButtonClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+    val spacing = dimensionResource(R.dimen.news_space_xlarge)
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .padding(24.dp),
+            .padding(spacing),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
         Image(
             painter = painterResource(image),
             contentDescription = null,
-            modifier = Modifier.size(96.dp)
+            colorFilter = ColorFilter.tint(MaterialTheme.colorScheme.onSurfaceVariant),
+            modifier = Modifier.size(dimensionResource(R.dimen.news_status_icon_size))
         )
 
-        Spacer(modifier = Modifier.height(24.dp))
+        Spacer(modifier = Modifier.height(spacing))
 
         Text(
             text = title,
@@ -52,11 +55,11 @@ fun ErrorView(
             color = MaterialTheme.colorScheme.onBackground
         )
 
-        Spacer(modifier = Modifier.height(24.dp))
+        Spacer(modifier = Modifier.height(spacing))
 
         OutlinedButton(
             onClick = onButtonClick,
-            shape = RoundedCornerShape(8.dp)
+            shape = RoundedCornerShape(dimensionResource(R.dimen.news_corner_radius))
         ) {
             Text(text = buttonText)
         }

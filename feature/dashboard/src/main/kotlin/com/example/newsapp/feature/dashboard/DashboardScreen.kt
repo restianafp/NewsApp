@@ -91,7 +91,7 @@ private fun DashboardScreen(
             SearchInput(
                 query = "",
                 onQueryChanged = {},
-                placeholder = stringResource(R.string.dashboard_search),
+                placeholder = stringResource(UiR.string.search_articles_and_sources),
                 onClick = onSearchClick,
             )
         }
@@ -106,7 +106,7 @@ private fun DashboardScreen(
                     ErrorView(
                         title = stringResource(R.string.sources_unavailable),
                         image = R.drawable.baseline_close_24,
-                        buttonText = stringResource(R.string.sources_retry),
+                        buttonText = stringResource(UiR.string.reload_button),
                         onButtonClick = onRetry
                     )
                 } else {
@@ -149,7 +149,7 @@ private fun DashboardScreen(
                 ErrorView(
                     title = status.reason.toMessage(),
                     image = R.drawable.baseline_close_24,
-                    buttonText = stringResource(R.string.sources_retry),
+                    buttonText = stringResource(UiR.string.reload_button),
                     onButtonClick = onRetry
                 )
             }
