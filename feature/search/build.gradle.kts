@@ -39,4 +39,8 @@ dependencies {
     implementation(project(":core:ui"))
     implementation(project(":feature:article"))
     implementation(project(":feature:source"))
+
+    testImplementation(libs.junit)
+    testImplementation(libs.kotlinx.coroutines.test)
+    testImplementation(libs.mockk)
 }

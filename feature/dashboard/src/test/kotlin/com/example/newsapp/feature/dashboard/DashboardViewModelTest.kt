@@ -1,25 +1,24 @@
 package com.example.newsapp.feature.dashboard
 
 import androidx.lifecycle.viewModelScope
-import app.cash.turbine.test
-import com.example.newsapp.core.domain.GetCategorySourceCounts
+import com.example.newsapp.core.common.ApiFailure
+import com.example.newsapp.core.common.ApiResult
 import com.example.newsapp.core.domain.model.NewsCategory
-import com.example.newsapp.core.domain.SourceCounts
+import com.example.newsapp.core.domain.usecase.GetCategorySource
+import com.example.newsapp.feature.dashboard.DashboardUiState.DashboardStatus
 import io.mockk.coEvery
 import io.mockk.coVerify
 import io.mockk.mockk
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.cancel
-import kotlinx.coroutines.test.StandardTestDispatcher
-import kotlinx.coroutines.test.advanceTimeBy
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
+import kotlinx.coroutines.test.StandardTestDispatcher
 import org.junit.After
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
@@ -27,111 +26,69 @@ import org.junit.Test
 @OptIn(ExperimentalCoroutinesApi::class)
 class DashboardViewModelTest {
     private val dispatcher = StandardTestDispatcher()
-    private val getCounts = mockk<GetCategorySourceCounts>()
-    private val available = SourceCounts.Available(
-        NewsCategory.entries.associateWith { if (it == NewsCategory.TECHNOLOGY) 4 else 0 },
-    )
+    private val getCategories = mockk<GetCategorySource>()
+    private val categories = listOf(NewsCategory.BUSINESS, NewsCategory.TECHNOLOGY)
     private lateinit var viewModel: DashboardViewModel
 
     @Before
     fun setUp() {
         Dispatchers.setMain(dispatcher)
-        coEvery { getCounts() } returns available
     }
 
     @After
     fun tearDown() {
-        if (::viewModel.isInitialized) viewModel.viewModelScope.cancel()
+        viewModel.viewModelScope.cancel()
         Dispatchers.resetMain()
     }
 
     @Test
-    fun `starts with seven local categories and one featured card while counts load`() = runTest {
-        viewModel = DashboardViewModel(getCounts)
-        val initial = viewModel.uiState.value
+    fun `loads categories from the use case on creation`() = runTest {
+        coEvery { getCategories() } returns ApiResult.Success(categories)
+        viewModel = DashboardViewModel(getCategories)
 
-        assertEquals(DashboardUiState.CountStatus.Loading, initial.countStatus)
-        assertEquals(NewsCategory.entries, initial.categories.map { it.category })
-        assertEquals(
-            listOf(NewsCategory.TECHNOLOGY),
-            initial.categories.filter { it.category.isFeatured }.map { it.category },
-        )
-        assertTrue(initial.categories.all { it.sourceCount == null })
-    }
-
-    @Test
-    fun `shows retrieved counts including valid zero`() = runTest {
-        viewModel = DashboardViewModel(getCounts)
+        assertEquals(DashboardStatus.Loading, viewModel.uiState.value.status)
+        assertTrue(viewModel.uiState.value.categories.isEmpty())
         runCurrent()
 
-        val state = viewModel.uiState.value
-        assertEquals(DashboardUiState.CountStatus.Loaded, state.countStatus)
-        assertEquals(4, state.categories.first().sourceCount)
-        assertEquals(0, state.categories.last().sourceCount)
-    }
-
-    @Test
-    fun `keeps local categories and retries after failure`() = runTest {
-        val failure = SourceCounts.Failure.CONNECTION
-        coEvery { getCounts() } returnsMany listOf(SourceCounts.Unavailable(failure), available)
-        viewModel = DashboardViewModel(getCounts)
-        runCurrent()
-
-        assertEquals(DashboardUiState.CountStatus.Failed(failure), viewModel.uiState.value.countStatus)
-        assertEquals(7, viewModel.uiState.value.categories.size)
-        assertNull(viewModel.uiState.value.categories.first().sourceCount)
-
+        assertEquals(DashboardStatus.Loaded, viewModel.uiState.value.status)
+        assertEquals(categories, viewModel.uiState.value.categories.map { it.category })
         viewModel.retry()
         runCurrent()
-
-        assertEquals(DashboardUiState.CountStatus.Loaded, viewModel.uiState.value.countStatus)
-        coVerify(exactly = 2) { getCounts() }
+        coVerify(exactly = 1) { getCategories() }
     }
 
     @Test
-    fun `debounces search ignores case and whitespace and filters featured card`() = runTest {
-        viewModel = DashboardViewModel(getCounts)
+    fun `retries a failed category request once and publishes an empty success`() = runTest {
+        coEvery { getCategories() } returnsMany listOf(
+            ApiResult.Error(ApiFailure.CONNECTION),
+            ApiResult.Success(emptyList()),
+        )
+        viewModel = DashboardViewModel(getCategories)
+        runCurrent()
+        assertEquals(DashboardStatus.Failed(ApiFailure.CONNECTION), viewModel.uiState.value.status)
+
+        viewModel.retry()
+        viewModel.retry()
+        assertEquals(DashboardStatus.Loading, viewModel.uiState.value.status)
         runCurrent()
 
-        viewModel.onQueryChanged("  sCi  ")
-        runCurrent()
-        advanceTimeBy(249)
-        assertEquals(7, viewModel.uiState.value.categories.size)
-        advanceTimeBy(1)
-        runCurrent()
-        assertEquals(listOf(NewsCategory.SCIENCE), viewModel.uiState.value.categories.map { it.category })
-
-        viewModel.onQueryChanged("tech")
-        runCurrent()
-        advanceTimeBy(250)
-        runCurrent()
-        assertEquals(listOf(NewsCategory.TECHNOLOGY), viewModel.uiState.value.categories.map { it.category })
-        coVerify(exactly = 1) { getCounts() }
-    }
-
-    @Test
-    fun `shows empty search results and restores all categories on clear`() = runTest {
-        viewModel = DashboardViewModel(getCounts)
-        viewModel.onQueryChanged("world")
-        runCurrent()
-        advanceTimeBy(250)
-        runCurrent()
+        assertEquals(DashboardStatus.Loaded, viewModel.uiState.value.status)
         assertTrue(viewModel.uiState.value.categories.isEmpty())
-
-        viewModel.onQueryChanged("")
-        runCurrent()
-        assertEquals(7, viewModel.uiState.value.categories.size)
-        coVerify(exactly = 1) { getCounts() }
+        coVerify(exactly = 2) { getCategories() }
     }
 
     @Test
-    fun `emits one category selection event`() = runTest {
-        viewModel = DashboardViewModel(getCounts)
+    fun `filters loaded categories locally and restores them when cleared`() = runTest {
+        coEvery { getCategories() } returns ApiResult.Success(categories)
+        viewModel = DashboardViewModel(getCategories)
+        viewModel.onQueryChanged("  TeCh  ")
+        runCurrent()
 
-        viewModel.categorySelections.test {
-            viewModel.onCategorySelected(NewsCategory.BUSINESS)
-            assertEquals(CategorySelected(NewsCategory.BUSINESS), awaitItem())
-            expectNoEvents()
-        }
+        assertEquals(listOf(NewsCategory.TECHNOLOGY), viewModel.uiState.value.categories.map { it.category })
+        viewModel.onQueryChanged("unmatched")
+        assertTrue(viewModel.uiState.value.categories.isEmpty())
+        viewModel.onQueryChanged("")
+        assertEquals(categories, viewModel.uiState.value.categories.map { it.category })
+        coVerify(exactly = 1) { getCategories() }
     }
 }
