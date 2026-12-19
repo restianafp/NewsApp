@@ -1,7 +1,7 @@
 package com.example.newsapp.feature.article.component
 
-import android.graphics.BitmapFactory
-import androidx.compose.foundation.Image
+import android.net.Uri
+import android.widget.ImageView
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -17,26 +16,20 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.produceState
 import androidx.compose.runtime.key
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.ImageBitmap
-import androidx.compose.ui.graphics.asImageBitmap
-import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.viewinterop.AndroidView
+import com.bumptech.glide.Glide
 import com.example.newsapp.core.ui.NewsTheme
 import com.example.newsapp.core.ui.R
-import java.io.IOException
-import java.net.HttpURLConnection
-import java.net.URL
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
 
 data class ArticleUiModel(
     val title: String,
@@ -118,43 +111,32 @@ private fun ArticlePublication(article: ArticleUiModel) {
 
 @Composable
 private fun ArticleImage(url: String?, modifier: Modifier) {
-    val preview = LocalInspectionMode.current
-    val bitmap = key(url, preview) {
-        val loaded by produceState<ImageBitmap?>(initialValue = null) {
-            if (!preview && !url.isNullOrBlank()) {
-                value = withContext(Dispatchers.IO) {
-                    try {
-                        val imageUrl = URL(url)
-                        if (imageUrl.protocol != "https" && imageUrl.protocol != "http") {
-                            return@withContext null
-                        }
-                        val connection = imageUrl.openConnection() as HttpURLConnection
-                        try {
-                            connection.connectTimeout = 5_000
-                            connection.readTimeout = 5_000
-                            connection.inputStream.use { BitmapFactory.decodeStream(it)?.asImageBitmap() }
-                        } finally {
-                            connection.disconnect()
-                        }
-                    } catch (_: IOException) {
-                        null
-                    }
-                }
-            }
-        }
-        loaded
-    }
     Box(
         modifier.clip(RoundedCornerShape(dimensionResource(R.dimen.news_corner_radius)))
             .background(MaterialTheme.colorScheme.surfaceVariant),
     ) {
-        if (bitmap != null) {
-            Image(
-                bitmap = bitmap,
-                contentDescription = null,
-                modifier = Modifier.fillMaxSize(),
-                contentScale = ContentScale.Crop,
-            )
+        val imageUrl = remember(url) {
+            url?.takeIf {
+                val uri = Uri.parse(it)
+                (uri.scheme.equals("https", ignoreCase = true) || uri.scheme.equals("http", ignoreCase = true)) &&
+                    !uri.host.isNullOrBlank()
+            }
+        }
+        if (imageUrl != null && !LocalInspectionMode.current) {
+            val context = LocalContext.current
+            val requests = remember(context) { Glide.with(context) }
+            key(imageUrl) {
+                AndroidView(
+                    modifier = Modifier.matchParentSize(),
+                    factory = { viewContext ->
+                        ImageView(viewContext).apply {
+                            scaleType = ImageView.ScaleType.CENTER_CROP
+                            requests.load(imageUrl).into(this)
+                        }
+                    },
+                    onRelease = { requests.clear(it) },
+                )
+            }
         }
     }
 }

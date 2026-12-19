@@ -35,7 +35,10 @@ class DashboardViewModel @Inject constructor(
     }
 
     fun retry() {
-        if (uiState.value.status is DashboardUiState.DashboardStatus.Failed) {
+        val state = uiState.value
+        if (state.status is DashboardUiState.DashboardStatus.Failed ||
+            (state.status == DashboardUiState.DashboardStatus.Loaded && state.categories.isEmpty())
+        ) {
             loadCategories()
         }
     }

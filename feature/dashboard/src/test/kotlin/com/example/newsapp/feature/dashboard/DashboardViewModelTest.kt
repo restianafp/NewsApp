@@ -78,6 +78,25 @@ class DashboardViewModelTest {
     }
 
     @Test
+    fun reloadsAnEmptyDashboard() = runTest {
+        coEvery { getCategories() } returnsMany listOf(
+            ApiResult.Success(emptyList()),
+            ApiResult.Success(categories),
+        )
+        viewModel = DashboardViewModel(getCategories)
+        runCurrent()
+        assertEquals(DashboardStatus.Loaded, viewModel.uiState.value.status)
+        assertTrue(viewModel.uiState.value.categories.isEmpty())
+
+        viewModel.retry()
+        assertEquals(DashboardStatus.Loading, viewModel.uiState.value.status)
+        runCurrent()
+
+        assertEquals(categories, viewModel.uiState.value.categories.map { it.category })
+        coVerify(exactly = 2) { getCategories() }
+    }
+
+    @Test
     fun `filters loaded categories locally and restores them when cleared`() = runTest {
         coEvery { getCategories() } returns ApiResult.Success(categories)
         viewModel = DashboardViewModel(getCategories)
